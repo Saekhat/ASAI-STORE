@@ -1,0 +1,1208 @@
+<!DOCTYPE html><html lang="ru"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASAI — Магазин спецодежды, спецобуви и средств индивидуальной защиты в Шымкенте</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary-blue: #0f172a;
+            --secondary-blue: #1e293b;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --accent-gold: #fbbf24;
+            --border-color: #e2e8f0;
+            --success-green: #10b981;
+            --business-blue: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        .container { width: 95%; max-width: 1200px; margin: 0 auto; }
+
+        /* Шапка */
+        header {
+            background-color: var(--primary-blue);
+            border-bottom: 3px solid var(--accent-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        
+        /* Стили логотипа */
+        .logo-block { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            flex-shrink: 0; 
+            text-decoration: none;
+        }
+        .logo-img { 
+            width: 65px;         
+            height: auto; 
+            max-height: 65px;
+            object-fit: contain;   
+            filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.3)); 
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .logo-block:hover .logo-img {
+            transform: scale(1.06); 
+            filter: drop-shadow(0px 4px 10px rgba(251, 191, 36, 0.5)); 
+        }
+        .logo-text-side { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+        }
+        .logo-title { 
+            font-size: 26px; 
+            font-weight: 800; 
+            letter-spacing: 0.5px; 
+            color: #ffffff; 
+            line-height: 1; 
+        }
+        .logo-title span { color: var(--accent-gold); }
+        .logo-subtitle { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; font-weight: 600; }
+
+        .header-nav { display: flex; gap: 25px; list-style: none; }
+        .header-nav a { color: #94a3b8; text-decoration: none; font-size: 15px; font-weight: 600; transition: color 0.2s; }
+        .header-nav a:hover { color: #ffffff; }
+
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .action-icon-btn {
+            background: none; border: none; color: #ffffff; cursor: pointer; position: relative;
+            display: flex; align-items: center; justify-content: center; padding: 5px;
+            transition: transform 0.2s, color 0.2s; text-decoration: none;
+        }
+        .action-icon-btn:hover { color: var(--accent-gold); transform: scale(1.1); }
+        .action-icon-btn svg { width: 24px; height: 24px; fill: currentColor; }
+        .icon-badge {
+            position: absolute; top: -4px; right: -4px; background-color: #ef4444; color: #ffffff;
+            font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; padding: 0 4px;
+        }
+
+        /* Слайдер */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background: radial-gradient(circle at top left, var(--secondary-blue), var(--primary-blue));
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .slider-track { display: flex; width: 400%; height: 100%; transition: transform 0.6s ease-in-out; }
+        .slide { width: 25%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: #ffffff; padding: 0 60px; position: relative; }
+        .slide-bg-icon { position: absolute; font-size: 180px; opacity: 0.04; right: 10%; bottom: 5%; user-select: none; pointer-events: none; }
+        .slide-content h2 { font-size: 42px; font-weight: 800; margin-bottom: 15px; letter-spacing: -0.5px; }
+        .slide-content h2 span { color: var(--accent-gold); }
+        .slide-content p { color: #94a3b8; font-size: 18px; max-width: 750px; margin: 0 auto 25px; }
+
+        .slider-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff; width: 45px; height: 45px; border-radius: 50%; font-size: 20px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; z-index: 10; outline: none;
+        }
+        .slider-arrow:hover { background: var(--accent-gold); color: var(--primary-blue); border-color: var(--accent-gold); transform: translateY(-50%) scale(1.05); }
+        .arrow-prev { left: 20px; }
+        .arrow-next { right: 20px; }
+        .slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: all 0.2s; }
+        .dot.active { background: var(--accent-gold); transform: scale(1.2); width: 24px; border-radius: 6px; }
+
+        .btn {
+            display: inline-block; background-color: var(--accent-gold); color: var(--primary-blue);
+            padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(251, 191, 36, 0.3); transition: transform 0.2s, background 0.3s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); background-color: #f59e0b; box-shadow: 0 10px 15px -3px rgba(251, 191, 36, 0.4); }
+
+        section { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 30px; margin-bottom: 40px; color: var(--primary-blue); font-weight: 800; }
+        .section-title span { border-bottom: 4px solid var(--accent-gold); padding-bottom: 5px; }
+
+        /* Поиск */
+        .search-container {
+            max-width: 500px; margin: -20px auto 40px; position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden;
+        }
+        .search-input {
+            width: 100%; padding: 14px 20px 14px 45px; border: 1px solid var(--border-color);
+            background-color: #ffffff; font-size: 15px; outline: none; color: var(--primary-blue); transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--accent-gold); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+
+        /* Каталог */
+        .catalog-layout { display: flex; gap: 30px; }
+        .sidebar { width: 25%; flex-shrink: 0; }
+        .category-menu {
+            background-color: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 8px; list-style: none; overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); position: sticky; top: 100px;
+        }
+        .category-menu li { border-bottom: 1px solid #f1f5f9; }
+        .category-menu li:last-child { border-bottom: none; }
+        .category-menu button {
+            display: block; width: 100%; padding: 14px 18px; color: var(--text-main);
+            font-size: 14px; font-weight: 600; cursor: pointer; user-select: none;
+            transition: all 0.2s; background: none; border: none; text-align: left; outline: none;
+        }
+        .category-menu button:hover { background-color: #f8fafc; color: var(--primary-blue); }
+        .category-menu button.active { background-color: var(--primary-blue); color: #ffffff; }
+
+        .catalog-area { width: 75%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+
+        /* Карточки */
+        .card {
+            background-color: var(--card-bg); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            position: relative; display: flex; flex-direction: column; user-select: none; height: 100%;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); border-color: #cbd5e1; }
+
+        .badge-instock { position: absolute; top: 12px; left: 12px; background-color: var(--success-green); color: white; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; z-index: 2; letter-spacing: 0.5px; }
+        .badge-promo { position: absolute; top: 12px; right: 50px; background-color: #ef4444; color: white; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; z-index: 2; letter-spacing: 0.5px; }
+
+        .product-img-placeholder { width: 100%; height: 220px; background-color: #f8fafc; margin-bottom: 14px; border-radius: 6px; background-size: cover; background-position: center; border: 1px solid #f1f5f9; }
+        .card h3 { font-size: 14px; font-weight: 600; height: 40px; overflow: hidden; margin-bottom: 10px; color: var(--primary-blue); text-align: left; line-height: 1.4; }
+        .card-price { font-size: 18px; font-weight: 700; color: var(--primary-blue); margin-bottom: 15px; text-align: left; margin-top: auto; }
+
+        .card-actions-wrap { display: flex; gap: 8px; margin-top: auto; align-items: center; }
+        .btn-more {
+            background-color: #f8fafc; color: var(--text-main); border: 1px solid var(--border-color); padding: 11px;
+            border-radius: 6px; font-weight: 700; font-size: 13px; text-align: center; transition: all 0.2s; flex: 1; cursor: pointer;
+        }
+        .card:hover .btn-more { color: var(--primary-blue); background-color: var(--accent-gold); border-color: var(--accent-gold); }
+
+        .btn-add-cart-fast {
+            background-color: var(--success-green); color: white; border: none; width: 40px; height: 40px;
+            border-radius: 6px; cursor: pointer; transition: background 0.2s, transform 0.1s, border-color 0.2s;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .btn-add-cart-fast:hover { background-color: #059669; }
+        .btn-add-cart-fast.active { background-color: #ffffff; color: var(--success-green); border: 2px solid var(--success-green); }
+        .btn-add-cart-fast.active:hover { background-color: #f0fdf4; }
+        .btn-add-cart-fast:active { transform: scale(0.95); }
+        .btn-add-cart-fast svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .btn-fav-card {
+            position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, 0.9); border: 1px solid var(--border-color);
+            border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 3; transition: all 0.2s; color: var(--text-muted); box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn-fav-card:hover { transform: scale(1.1); color: #ef4444; }
+        .btn-fav-card.active { background-color: #ef4444; border-color: #ef4444; color: #ffffff; }
+        .btn-fav-card svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* Преимущества */
+        .reasons { background-color: var(--primary-blue); color: #ffffff; border-top: 4px solid var(--accent-gold); border-bottom: 4px solid var(--accent-gold); }
+        .reasons .section-title { color: #ffffff; }
+        .reasons-list { display: flex; flex-direction: column; gap: 30px; max-width: 800px; margin: 0 auto; }
+        .reason-item { display: flex; gap: 25px; align-items: center; }
+        .reason-num { font-size: 32px; font-weight: 800; color: var(--primary-blue); background-color: var(--accent-gold); min-width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .reason-text h4 { font-size: 18px; margin-bottom: 5px; color: var(--accent-gold); font-weight: 700; }
+        .reason-text p { color: #94a3b8; font-size: 15px; }
+
+        /* Схема работы */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+        .step-card { background: var(--card-bg); padding: 35px 25px; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
+        .step-icon { font-size: 42px; margin-bottom: 15px; }
+        .step-card h4 { font-size: 18px; margin-bottom: 10px; color: var(--primary-blue); font-weight: 700; }
+
+        /* Контакты */
+        .about-contacts { background-color: #ffffff; border-top: 1px solid var(--border-color); }
+        .info-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .info-block h3 { margin-bottom: 20px; font-size: 20px; color: var(--primary-blue); border-left: 4px solid var(--accent-gold); padding-left: 12px; font-weight: 700; }
+        .bullet-list { list-style: none; }
+        .bullet-list li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-main); font-size: 15px; }
+        .bullet-list li::before { content: '✓'; color: var(--success-green); font-weight: bold; }
+        .contact-link { color: var(--primary-blue); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .contact-link:hover { color: var(--accent-gold); }
+        
+        .social-panel { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .social-btn-link { display: flex; align-items: center; justify-content: center; padding: 12px; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 700; transition: transform 0.2s, opacity 0.2s; text-align: center;}
+        .social-btn-link:hover { transform: translateY(-2px); opacity: 0.95; }
+        .btn-wa { background-color: #25D366; }
+        .btn-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .btn-tt { background-color: #000000; border: 1px solid #25f4ee; }
+
+        /* Модальные окна */
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); align-items: center; justify-content: center;
+        }
+        .modal.js-active { display: flex; }
+
+        .modal-content {
+            background-color: var(--card-bg); padding: 30px; border-radius: 8px; max-width: 850px; width: 95%;
+            border-top: 6px solid var(--accent-gold); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative; max-height: 90vh; overflow-y: auto;
+        }
+
+        .close-btn { position: absolute; top: 10px; right: 20px; font-size: 32px; color: var(--text-muted); cursor: pointer; }
+        .close-btn:hover { color: var(--primary-blue); }
+        
+        .modal-body { display: flex; gap: 30px; }
+        .modal-left { width: 40%; display: flex; flex-direction: column; gap: 15px; }
+        .modal-right { width: 60%; display: flex; flex-direction: column; text-align: left; }
+        .modal-img-box { width: 100%; height: 340px; background-color: #f8fafc; background-size: cover; background-repeat: no-repeat; background-position: center; border-radius: 6px; border: 1px solid #edf2f7; }
+        .modal-body h2 { font-size: 20px; color: var(--primary-blue); margin-bottom: 10px; font-weight: 800; line-height: 1.3; }
+        .modal-price-val { font-size: 26px; color: var(--primary-blue); font-weight: 800; margin-bottom: 12px; }
+        
+        /* Блок доверия */
+        .trust-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+        .trust-tag { font-size: 11px; font-weight: 600; background-color: #f1f5f9; color: var(--text-main); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-color); }
+        
+        /* Размеры */
+        .size-section { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #edf2f7; }
+        .size-title { font-size: 13px; font-weight: 700; color: var(--primary-blue); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .size-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+        .size-btn-radio { display: none; }
+        .size-label { display: inline-block; padding: 6px 12px; font-size: 13px; font-weight: 600; background-color: #ffffff; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; transition: all 0.15s; text-align: center; min-width: 40px; }
+        .size-btn-radio:checked + .size-label { background-color: var(--primary-blue); color: #ffffff; border-color: var(--primary-blue); }
+        .size-label:hover { border-color: #cbd5e1; background-color: #f8fafc; }
+
+        /* Текстовые блоки спецификаций */
+        .info-section-block { margin-bottom: 12px; }
+        .info-section-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .info-section-text { font-size: 14px; color: var(--text-main); }
+        .info-list-mini { list-style: none; font-size: 13px; color: var(--text-main); display: grid; grid-template-columns: 1fr 1fr; gap: 4px 15px; }
+        .info-list-mini li::before { content: '• '; color: var(--accent-gold); font-weight: bold; }
+
+        /* Кнопки действий в модалке */
+        .modal-action-buttons-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; border-top: 1px solid #edf2f7; padding-top: 15px; }
+        .row-actions-main { display: flex; gap: 8px; }
+        .btn-modal-action { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 12px 15px; border-radius: 6px; font-weight: 700; text-decoration: none; transition: all 0.2s; font-size: 14px; border: none; cursor: pointer; flex: 1; }
+        
+        .btn-m-cart { background-color: #475569; color: white; }
+        .btn-m-cart:hover { background-color: #334155; }
+        .btn-m-retail { background-color: var(--success-green); color: white; }
+        .btn-m-retail:hover { background-color: #059669; }
+        .btn-m-wholesale { background-color: #ea580c; color: white; }
+        .btn-m-wholesale:hover { background-color: #c2410c; }
+        .btn-m-bill { background-color: var(--business-blue); color: white; }
+        .btn-m-bill:hover { background-color: #1d4ed8; }
+
+        /* Списки корзины */
+        .panel-list { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+        .panel-item { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+        .panel-item-img { width: 50px; height: 50px; background-size: cover; background-position: center; border-radius: 6px; flex-shrink: 0; }
+        .panel-item-info { flex-grow: 1; text-align: left; }
+        .panel-item-title { font-size: 14px; font-weight: 600; color: var(--primary-blue); }
+        .panel-item-size { font-size: 11px; background-color: #f1f5f9; color: var(--text-muted); padding: 1px 5px; border-radius: 3px; display: inline-block; font-weight: 600; margin-top: 2px; }
+        .panel-item-price { font-size: 13px; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+        
+        .counter-block { display: flex; align-items: center; gap: 8px; user-select: none; }
+        .btn-counter { background-color: #e2e8f0; border: none; font-size: 16px; font-weight: bold; color: var(--primary-blue); width: 26px; height: 26px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .btn-counter:hover { background-color: #cbd5e1; }
+        .counter-val { font-size: 14px; font-weight: 700; color: var(--primary-blue); min-width: 18px; text-align: center; }
+
+        .btn-remove-item { background: none; border: none; color: #ef4444; font-size: 22px; cursor: pointer; padding: 0 5px; display: flex; align-items: center; justify-content: center; }
+        .panel-total { margin-top: 20px; font-size: 18px; font-weight: 700; text-align: right; color: var(--primary-blue); }
+        .empty-notice { color: var(--text-muted); text-align: center; padding: 30px 0; font-size: 15px; }
+
+        .modal-wa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .btn-modal-wa { display: block; text-align: center; background-color: var(--success-green); color: white; padding: 12px 5px; border-radius: 6px; font-weight: bold; text-decoration: none; transition: background 0.2s; font-size: 13px; }
+        .btn-modal-wa:hover { background-color: #059669; }
+
+        footer { text-align: center; padding: 35px 0; font-size: 13px; color: #94a3b8; background-color: var(--primary-blue); border-top: 4px solid var(--accent-gold); border-bottom: 4px solid var(--accent-gold); }
+        footer p { margin-bottom: 8px; }
+
+        @media (max-width: 900px) {
+            .header-wrap { flex-direction: column; text-align: center; gap: 15px; }
+            .header-nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .info-layout { grid-template-columns: 1fr; gap: 40px; }
+            .slide-content h2 { font-size: 30px; }
+            .slide-content p { font-size: 15px; }
+            .hero-slider { height: 340px; }
+        }
+
+        @media (max-width: 768px) {
+            .catalog-layout { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .catalog-area { width: 100%; }
+            .modal-body { flex-direction: column; }
+            .modal-left, .modal-right { width: 100%; }
+            .row-actions-main { flex-direction: column; }
+            .slider-arrow { width: 35px; height: 35px; font-size: 16px; }
+            .arrow-prev { left: 10px; }
+            .arrow-next { right: 10px; }
+            .slide { padding: 0 40px; }
+            .info-list-mini { grid-template-columns: 1fr; }
+        }
+    </style></head><body>
+
+    <header>
+        <div class="container header-wrap">
+            <a href="#" class="logo-block">
+                <img src="WhatsApp Image 2026-06-28 at 17.47.24.jpeg" alt="ASAI Логотип" class="logo-img">
+                <div class="logo-text-side">
+                    <div class="logo-title">ASAI<span>.</span></div>
+                    <div class="logo-subtitle">Спецодежда & средства защиты</div>
+                </div>
+            </a>
+
+            <ul class="header-nav">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#catalog-section">Товары и услуги</a></li>
+                <li><a href="#about-section">О компании</a></li>
+                <li><a href="#contacts-section">Контакты</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="action-icon-btn" id="header-fav-btn" title="Избранное">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span class="icon-badge">0</span>
+                </button>
+
+                <button class="action-icon-btn" id="header-cart-btn" title="Корзина">
+                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    <span class="icon-badge">0</span>
+                </button>
+
+                <a href="tel:+77052999971" class="action-icon-btn" title="Позвонить нам">
+                    <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19c-.54 0-1 .45-1 .99C3.19 17.18 11.25 25 20.01 25c.54 0 .99-.45.99-.99v-3.64c0-.54-.45-.99-.99-.99z"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="modal" id="modal-favorites">
+        <div class="modal-content">
+            <span class="close-btn" id="close-fav">&times;</span>
+            <h2 style="color: var(--primary-blue); border-bottom: 2px solid var(--accent-gold); padding-bottom: 10px;">Избранные товары</h2>
+            <div id="fav-items-container" class="panel-list"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-cart">
+        <div class="modal-content">
+            <span class="close-btn" id="close-cart">&times;</span>
+            <h2 style="color: var(--primary-blue); border-bottom: 2px solid var(--accent-gold); padding-bottom: 10px;">Ваша корзина</h2>
+            <div id="cart-items-container" class="panel-list"></div>
+            <div class="panel-total" id="cart-total-price">Итого: 0 ₸</div>
+            
+            <div class="modal-wa-grid" id="cart-wa-actions" style="display: none;">
+                <a href="#" target="_blank" class="btn-modal-wa" id="wa-order-m1">Заказать (Менеджер 1)</a>
+                <a href="#" target="_blank" class="btn-modal-wa" id="wa-order-m2" style="background-color: #3498db;">Заказать (Менеджер 2)</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero-slider">
+        <button class="slider-arrow arrow-prev" id="slide-prev-btn">&#10094;</button>
+        <button class="slider-arrow arrow-next" id="slide-next-btn">&#10095;</button>
+        
+        <div class="slider-track" id="hero-slider-track">
+            <div class="slide">
+                <div class="slide-bg-icon">🪡</div>
+                <div class="slide-content">
+                    <h2>Собственное <span>производство</span></h2>
+                    <p>Контролируем качество каждого шва. Изготавливаем прочную, удобную одежду по строгим стандартам.</p>
+                    <a href="#catalog-section" class="btn">Перейти к каталогу</a>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg-icon">🛒</div>
+                <div class="slide-content">
+                    <h2>Покупка <span>оптом</span> и в <span>розницу</span></h2>
+                    <p>Выгодные условия для крупных снабженцев и удобный поштучный закуп для частных лиц.</p>
+                    <a href="#catalog-section" class="btn">Посмотреть цены</a>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg-icon">📄</div>
+                <div class="slide-content">
+                    <h2>Работаем с <span>ТОО</span> и <span>ИП</span></h2>
+                    <p>Предоставляем полный пакет закрывающих документов, счетов-фактур и гарантируем чистоту сделки.</p>
+                    <a href="#contacts-section" class="btn">Связаться с нами</a>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg-icon">🛡️</div>
+                <div class="slide-content">
+                    <h2>Наличие на складе и <span>нанесение логотипа</span></h2>
+                    <p>Популярные размеры всегда в Шымкенте. Брендируем форму: качественная вышивка и печать вашего логотипа.</p>
+                    <a href="#catalog-section" class="btn">Изучить ассортимент</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-dots" id="hero-slider-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+            <span class="dot" data-index="3"></span>
+        </div>
+    </section>
+
+    <div class="modal" id="product-detail-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-details-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-left">
+                    <div class="modal-img-box" id="m-p-img"></div>
+                </div>
+                <div class="modal-right">
+                    <h2 id="m-p-title">Название товара</h2>
+                    <div class="modal-price-val" id="m-p-price">0 ₸</div>
+                    
+                    <div class="trust-badges">
+                        <span class="trust-tag">📋 Работаем с ИП, ТОО и организациями</span>
+                        <span class="trust-tag">🛡️ Можно заказать с логотипом</span>
+                        <span class="trust-tag">🪡 Пошив под заказ</span>
+                        <span class="trust-tag">📦 Есть оптовые цены</span>
+                        <span class="trust-tag">🤝 Помогаем подобрать комплект спецодежды</span>
+                    </div>
+
+                    <div class="size-section">
+                        <div class="size-title" id="m-p-size-title">Выберите размер:</div>
+                        <div class="size-grid" id="m-p-size-container"></div>
+                    </div>
+
+                    <div class="info-section-block">
+                        <div class="info-section-title">Описание товара</div>
+                        <div class="info-section-text" id="m-p-desc">Описание...</div>
+                    </div>
+
+                    <div class="info-section-block">
+                        <div class="info-section-title">Подходит для</div>
+                        <div class="info-section-text" style="font-weight: 500; color: var(--primary-blue);" id="m-p-suitable">Строителей, монтажников...</div>
+                    </div>
+
+                    <div class="info-section-block" style="background-color: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 5px;">
+                        <div class="info-section-title" style="color: var(--primary-blue);">Условия покупки</div>
+                        <ul class="info-list-mini">
+                            <li><strong>Доставка:</strong> по Шымкенту / по Казахстану</li>
+                            <li><strong>Оплата:</strong> наличными, Kaspi, безналичный расчет для ТОО/ИП</li>
+                            <li><strong>Документы:</strong> счет на оплату, накладная, ЭСФ</li>
+                            <li><strong>Оптом:</strong> скидка от 10, 20, 50 комплектов</li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-action-buttons-stack">
+                        <div class="row-actions-main">
+                            <button class="btn-modal-action btn-m-cart" id="m-p-add-cart-btn" title="Отложить на сайте">🛒 В корзину сайта</button>
+                            <button class="btn-modal-action btn-m-retail" id="m-p-buy-retail-btn">💬 Купить в розницу (WhatsApp)</button>
+                        </div>
+                        <div class="row-actions-main" style="margin-top: 2px;">
+                            <button class="btn-modal-action btn-m-wholesale" id="m-p-buy-wholesale-btn">📦 Купить оптом (со скидкой)</button>
+                            <button class="btn-modal-action btn-m-bill" id="m-p-get-invoice-btn">📄 Выставить счет на ТОО/ИП</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="catalog-section">
+        <div class="container">
+            <h2 class="section-title">Наш <span>ассортимент</span></h2>
+            
+            <div class="search-container">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="catalog-search-input" class="search-input" placeholder="Поиск по названию спецодежды или средств индивидуальной защиты...">
+            </div>
+
+            <div class="catalog-layout">
+                <aside class="sidebar">
+                    <ul class="category-menu">
+                        <li><button class="active" data-filter="all">Все товары</button></li>
+                        <li><button data-filter="promo">🔥 Специальные предложения</button></li>
+                        <li><button data-filter="costume">Рабочие костюмы</button></li>
+                        <li><button data-filter="shoes">Рабочая обувь</button></li>
+                        <li><button data-filter="siz">Средства индивидуальной защиты</button></li>
+                    </ul>
+                </aside>
+
+                <div class="catalog-area">
+                    <div class="grid" id="catalog-grid">
+                        
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p_combo_1" data-name="АКЦИЯ: Комплект спецодежды №1 «Все включено»" data-price="26000" data-img="WhatsApp Image 2026-06-28 at 17.23.34 (1).jpeg" data-desc="ОГРОМНАЯ СЕЗОННАЯ РАСПРОДАЖА! Полный комплект экипировки по супер-цене: летний костюм, спецботинки с усиленной подошвой. ПОДАРКИ: сигнальный жилет, защитная каска белая и очки!" data-suitable="строительных бригад, монтажников, дорожных служб, СТО, комплексного снабжения компаний.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+                                <span class="badge-instock">АКЦИЯ</span><span class="badge-promo">МЕГА ХИТ</span>
+                                <div class="product-img-placeholder" style="background-image: url('WhatsApp Image 2026-06-28 at 17.23.34 (1).jpeg');"></div>
+                                <h3>Комплект №1 «Все включено» (Костюм + Ботинки + 3 Подарка)</h3>
+                                <div class="card-price" style="color: #ef4444;"><span style="text-decoration: line-through; color: #64748b; font-size: 14px; font-weight: 500; margin-right: 8px;">34 000 ₸</span>26 000 ₸</div>
+                                <div class="card-actions-wrap">
+                                    <button class="btn-more open-details-btn">Детали комбо</button>
+                                    <button class="btn-add-cart-fast">
+                                        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p_combo_2" data-name="АКЦИЯ: Комплект спецодежды №2 «Премиум-Комфорт»" data-price="26000" data-img="WhatsApp Image 2026-06-28 at 17.23.34.jpeg" data-desc="СЕЗОННОЕ СУПЕР-ПРЕДЛОЖЕНИЕ! Усиленный бежево-коричневый защитный комплект: премиум-костюм и легкие замшевые спецботинки. ПОДАРКИ: жилет сигнальный, белая каска и защитные очки." data-suitable="ИТР, прорабов, мастеров цехов, строителей, монтажников, крупных организаций.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+                                <span class="badge-instock">АКЦИЯ</span><span class="badge-promo">ТОП ВЫБОР</span>
+                                <div class="product-img-placeholder" style="background-image: url('WhatsApp Image 2026-06-28 at 17.23.34.jpeg');"></div>
+                                <h3>Комплект №2 «Премиум-Комфорт» (Костюм + Обувь + 3 Подарка)</h3>
+                                <div class="card-price" style="color: #ef4444;"><span style="text-decoration: line-through; color: #64748b; font-size: 14px; font-weight: 500; margin-right: 8px;">32 000 ₸</span>26 000 ₸</div>
+                                <div class="card-actions-wrap">
+                                    <button class="btn-more open-details-btn">Детали комбо</button>
+                                    <button class="btn-add-cart-fast">
+                                        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_helmet_white" data-name="Защитная каска" data-price="1000" data-img="kaska-belaya.jpeg" data-desc="Надежная защитная каска для повседневного использования на строительных объектах. Прочный корпус и легкая регулировка по размеру." data-suitable="строителей, монтажников, прорабов, инженеров технадзора.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('kaska-belaya.jpeg');"></div>
+                                <h3>Защитная каска</h3><div class="card-price">1 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_weld_mask" data-name="Каска сварщика" data-price="1500" data-img="maska-svarshika.jpeg" data-desc="Сварочная защитная маска с откидным смотровым окном для надежной защиты лица, кожи и органов зрения." data-suitable="электросварщиков, газосварщиков, монтажников металлоконструкций.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('maska-svarshika.jpeg');"></div>
+                                <h3>Каска сварщика</h3><div class="card-price">1 500 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_gloves_white" data-name="Белые перчатки" data-price="150" data-img="perchatki-belye.jpeg" data-desc="Белые трикотажные рабочие перчатки из качественного хлопка с защитным точечным ПВХ-покрытием для надежного хвата." data-suitable="разнорабочих, складского персонала, комплектовщиков, хозработ.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('perchatki-belye.jpeg');"></div>
+                                <h3>Белые перчатки</h3><div class="card-price">150 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_gloves_kragi" data-name="Перчатки краги сварщик" data-price="1500" data-img="perchatki-kragi.jpeg" data-desc="Высокопрочные спилковые перчатки (краги) с удлиненным нарукавником для надежной защиты рук от искр и окалины." data-suitable="сварщиков, кузнецов, резчиков металла, металлургов.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('perchatki-kragi.jpeg');"></div>
+                                <h3>Перчатки краги сварщик</h3><div class="card-price">1 500 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_respirator" data-name="Респиратор" data-price="500" data-img="respirator.jpeg" data-desc="Защитная маска-респиратор KN95 с клапаном выдоха. Эффективно защищает органы дыхания от мелкодисперсной пыли." data-suitable="строителей, отделочников, маляров, при работе в пыльной среде.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('respirator.jpeg');"></div>
+                                <h3>Респиратор</h3><div class="card-price">500 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_seal_plastic" data-name="Пломба пластиковая" data-price="30" data-img="plomba.jpeg" data-desc="Пластиковая контрольная пломба со стальной замковой вставкой. Каждое изделие имеет свой уникальный номер доступа." data-suitable="складов, опломбирования контейнеров, сейфов, счетчиков учета.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('plomba.jpeg');"></div>
+                                <h3>Пломба пластиковая</h3><div class="card-price">30 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="siz">
+                            <div class="card" data-id="p_siz_comb_disposable" data-name="Одноразовый комбинезон" data-price="1000" data-img="kombinezon.jpeg" data-desc="Легкий белый одноразовый защитный комбинезон с капюшоном. Надежная защита от пыли, влаги и загрязнений." data-suitable="маляров, штукатуров, автомехаников при покраске кузова, дезинфекторов.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('kombinezon.jpeg');"></div>
+                                <h3>Одноразовый комбинезон</h3><div class="card-price">1 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p1" data-name="Костюм рабочий Коричнево-серый" data-price="15000" data-img="1000217837.jpg" data-desc="Универсальный костюм из плотной ткани для ежедневных нагрузок. Прочный материал, усиленные зоны, светоотражающие элементы." data-suitable="строителей, монтажников, складских работников, работников СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span><span class="badge-promo">Хит</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217837.jpg');"></div>
+                                <h3>Костюм рабочий Коричнево-серый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p2" data-name="Костюм рабочий Бежево-коричневый" data-price="15000" data-img="1000217840.jpg" data-desc="Комфортный рабочий костюм анатомического кроя с защитными вставками. Прочный материал, усиленные колени." data-suitable="строителей, монтажников, работников СТО, производственных предприятий.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217840.jpg');"></div>
+                                <h3>Костюм рабочий Бежево-коричневый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p3" data-name="Костюм рабочий Песочно-бежевый" data-price="15000" data-img="1000217843.jpg" data-desc="Практичный защитный комплект одежды классического песочного цвета. Износостойкая ткань, глубокие вентилируемые карманы." data-suitable="монтажников, складских работников, дорожных рабочих.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217843.jpg');"></div>
+                                <h3>Костюм рабочий Песочно-бежевый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p4" data-name="Костюм рабочий Темно-серый" data-price="15000" data-img="1000217846.jpg" data-desc="Стильный и немаркий рабочий костюм с удобной фиксацией манжет. Отличный анатомический крой, износостойкие швы." data-suitable="работников СТО, слесарей, операторов станков, монтажников.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217846.jpg');"></div>
+                                <h3>Костюм рабочий Темно-серый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p5" data-name="Костюм рабочий Бежевый" data-price="15000" data-img="1000217849.jpg" data-desc="Усиленный комплект спецодежды с дополнительным набедренным карманом под инструмент. Защитные наколенники." data-suitable="строителей, плотников, монтажников, сотрудников логистических центров.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217849.jpg');"></div>
+                                <h3>Костюм рабочий Бежевый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p6" data-name="Костюм рабочий Синий" data-price="15000" data-img="1000217852.jpg" data-desc="Профессиональный комплект с высоким полукомбинезоном для максимальной защиты поясницы. Регулируемые лямки." data-suitable="электриков, сантехников, монтажников, работников СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217852.jpg');"></div>
+                                <h3>Костюм рабочий Синий (Куртка + Полукомбинезон)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p7" data-name="Костюм рабочий Светло-серый" data-price="15000" data-img="1000217855.jpg" data-desc="Классическая легкая спецодежда нейтрального серого цвета со светоотражателями. Долговечная фурнитура." data-suitable="технического персонала, складских работников, наладчиков, СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217855.jpg');"></div>
+                                <h3>Костюм рабочий Светло-серый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p8" data-name="Костюм рабочий Коричневый" data-price="15000" data-img="1000217858.jpg" data-desc="Износостойкий рабочий костюм с плотными вставками в местах повышенного трения. Усиленные зоны плеч и коленей." data-suitable="механиков, дорожных рабочих, строителей, сотрудников заводов.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217858.jpg');"></div>
+                                <h3>Костюм рабочий Коричневый (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p9" data-name="Костюм Серый с Оранжевым" data-price="15000" data-img="1000217861.jpg" data-desc="Сигнальный повышенной видимости рабочий костюм с яркими оранжевыми вставками. Светоотражающие ленты по ГОСТу." data-suitable="дорожных рабочих, стропальщиков, работников ЖКХ, логистов.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217861.jpg');"></div>
+                                <h3>Костюм Серый с Оранжевым (Куртка + Брюки)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p10" data-name="Костюм Сине-серый" data-price="15000" data-img="1000217864.jpg" data-desc="Эргономичный полукомбинезон с курткой для защиты от общепроизводственных загрязнений. Регулируемый пояс." data-suitable="строителей, монтажников, складских работников, работников СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217864.jpg');"></div>
+                                <h3>Костюм рабочий Сине-серый (Куртка + Полукомбинезон)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="costume">
+                            <div class="card" data-id="p11" data-name="Костюм Бежево-черный" data-price="15000" data-img="1000217867.jpg" data-desc="Премиальный защитный комплект контрастной стильной расцветки. Ткань повышенной прочности, тройные швы." data-suitable="proраб, мастеров, инженеров, строителей, монтажников.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217867.jpg');"></div>
+                                <h3>Костюм Бежево-черный (Куртка + Полукомбинезон)</h3><div class="card-price">15 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p12" data-name="Рабочие кроссовки Песочные" data-price="10000" data-img="1000217876.jpg" data-desc="Облегченные рабочие кроссовки для комфортной работы каждый день в летний период. Сетчатый дышащий верх." data-suitable="складских работников, комплектовщиков, водителей, монтажников.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span><span class="badge-promo">Топ</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217876.jpg');"></div>
+                                <h3>Рабочие кроссовки «Дышащая модель» (Песочные)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p13" data-name="Рабочие сандалии Серо-синие" data-price="10000" data-img="1000217879.jpg" data-desc="Летняя спецобувь открытого типа для высокой вентиляции ног в жаркий период. Удобная фиксация на липучке." data-suitable="строителей, монтажников, складских работников, работников СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217879.jpg');"></div>
+                                <h3>Рабочие сандалии на липучке (Серо-синие)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p14" data-name="Полуботинки замшевые Серые" data-price="10000" data-img="1000217882.jpg" data-desc="Универсальная модель полуботинок из натуральной замши со специальной защитой носочной части." data-suitable="автослесарей, монтажников оборудования, сотрудников производств.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217882.jpg');"></div>
+                                <h3>Практичные полуботинки из замши (Серые)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p15" data-name="Легкие сандалии Бежевые" data-price="10000" data-img="1000217885.jpg" data-desc="Удобная рабочая обувь со сквозными перфорированными элементами для идеальной вентиляции стопы." data-suitable="строителей, отделочников, складских работников в летний период.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217885.jpg');"></div>
+                                <h3>Легкие сандалии с дышащими вставками (Бежевые)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p151" data-name="Полуботинки замшевые Черные" data-price="10000" data-img="1000217888.jpg" data-desc="Надежная строгая модель спецобуви из износостойкой замши темного оттенка. Нескользящая подошва." data-suitable="монтажников, инженеров, мастеров цехов, сотрудников снабжения.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217888.jpg');"></div>
+                                <h3>Классические полуботинки замшевые (Черные)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p152" data-name="Кожаные туфли Практик" data-price="10000" data-img="1000217891.jpg" data-desc="Классические кожаные полуботинки для ежедневных работ. Плотная натуральная кожа защищает от влаги и пыли." data-suitable="производственных предприятий, строителей, работников СТО, складов.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217891.jpg');"></div>
+                                <h3>Кожаные рабочие туфли «Практик» (Черные)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p153" data-name="Ботинки Safety Jogger" data-price="10000" data-img="1000217894.jpg" data-desc="Профессиональные рабочие полуботинки с гладкой кожей. Усиленный носок, бензомаслостойкая литая подошва." data-suitable="строителей, монтажников, дорожных рабочих, автомехаников СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217894.jpg');"></div>
+                                <h3>Ботинки «Safety Jogger Works» классические</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p154" data-name="Ботинки Усиленная модель" data-price="10000" data-img="1000217897.jpg" data-desc="Мощная износостойкая обувь с контрастной прошивкой. Металлическая вставка в носке для тяжелых условий." data-suitable="тяжелых производственных цехов, дорожников, камнетесов и монтажников.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217897.jpg');"></div>
+                                <h3>Ботинки рабочие «Усиленная модель» (Контрастные)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                        <div class="product-wrapper" data-category="shoes">
+                            <div class="card" data-id="p155" data-name="Кроссовки Спортивная модель" data-price="10000" data-img="1000217900.jpg" data-desc="Дышащие рабочие кроссовки со спортивным дизайном и автоматическим диском шнуровки на леске. Композитный подносок." data-suitable="складских работников, курьеров, логистов, мастеров легкого монтажа, СТО.">
+                                <button class="btn-fav-card" title="В избранное"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button><span class="badge-instock">В наличии</span>
+                                <div class="product-img-placeholder" style="background-image: url('1000217900.jpg');"></div>
+                                <h3>Рабочие кроссовки «Спортивная модель» (Быстрая фиксация)</h3><div class="card-price">10 000 ₸</div>
+                                <div class="card-actions-wrap"><button class="btn-more open-details-btn">Детали</button><button class="btn-add-cart-fast"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></button></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div> 
+            </div> 
+        </div>
+    </section>
+
+    <section id="about-section" class="reasons">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают <span>ASAI</span></h2>
+            <div class="reasons-list">
+                <div class="reason-item">
+                    <div class="reason-num">1</div>
+                    <div class="reason-text">
+                        <h4>Высокое качество и долговечность</h4>
+                        <p>Используем только проверенные износостойкие ткани и надежную фурнитуру.</p>
+                    </div>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-num">2</div>
+                    <div class="reason-text">
+                        <h4>Прямые поставки и честные цены</h4>
+                        <p>Предлагаем спецодежду, спецобувь и средства индивидуальной защиты по оптимальной стоимости в Шымкенте без посредников.</p>
+                    </div>
+                </div>
+                <div class="reason-item">
+                    <div class="reason-num">3</div>
+                    <div class="reason-text">
+                        <h4>Постоянное наличие в Шымкенте</h4>
+                        <p>Постоянно поддерживаем востребованные размеры на складе для быстрой отгрузки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Схема <span>работы</span></h2>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-icon">📦</div><h4>Выбор товара</h4><p>Изучите наш ассортимент в каталоге, нажмите на нужную модель.</p></div>
+                <div class="step-card"><div class="step-icon">💬</div><h4>Заказ в 1 клик</h4><p>Нажмите кнопку заказа, чтобы мгновенно перейти в WhatsApp с готовым текстом.</p></div>
+                <div class="step-card"><div class="step-icon">🤝</div><h4>Получение и оплата</h4><p>Согласуйте удобный способ доставки или самовывоза по Шымкенту.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts-section" class="about-contacts">
+        <div class="container info-layout">
+            <div class="info-block">
+                <h3>О компании ASAI</h3>
+                <p style="margin-bottom: 15px; font-size: 15px; color: var(--text-main);">
+                    Магазин <strong>ASAI</strong> — ваш надежный партнер в сфере комплексного обеспечения предприятий в городе Шымкенте.
+                </p>
+                <ul class="bullet-list">
+                    <li>Индивидуальный подход к подбору размеров.</li>
+                    <li>Полное соответствие продукции стандартам безопасности.</li>
+                    <li>Выгодные условия как для розницы, так и для опта.</li>
+                </ul>
+            </div>
+            <div class="info-block">
+                <h3>Контакты и информация</h3>
+                <ul class="bullet-list" style="margin-bottom: 20px;">
+                    <li style="background: none; padding-left: 0;"><strong style="color: var(--primary-blue);">Адрес:</strong> г. Шымкент, ул. Толе би, 39, район остановки "Военкомат"</li>
+                    <li style="background: none; padding-left: 0;"><strong style="color: var(--primary-blue);">Режим работы:</strong> Понедельник – Суббота, с 09:00 до 18:00</li>
+                    <li style="background: none; padding-left: 0;"><strong style="color: var(--primary-blue);">Телефоны:</strong> 
+                        <a href="tel:+77052999971" class="contact-link">8 (705) 299-99-71</a>, 
+                        <a href="tel:+77072633683" class="contact-link">8 (707) 263-36-83</a>
+                    </li>
+                </ul>
+                
+                <div class="social-panel">
+                    <a href="https://wa.me/77052999971" target="_blank" class="social-btn-link btn-wa">Написать Менеджеру 1 (WhatsApp)</a>
+                    <a href="https://wa.me/77072633683" target="_blank" class="social-btn-link btn-wa" style="background-color: #3498db;">Написать Менеджеру 2 (WhatsApp)</a>
+                    <a href="https://www.instagram.com/asai_shymkent?utm_source=qr" target="_blank" class="social-btn-link btn-ig">Наш Instagram (@asai_shymkent)</a>
+                    <a href="https://www.tiktok.com/@asai.sh.1" target="_blank" class="social-btn-link btn-tt">TikTok: @asai.sh.1</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Магазин спецодежды и средств индивидуальной защиты «ASAI». Все права защищены.</p>
+            <p style="font-size: 11px; color: #64748b;">г. Шымкент, ул. Толе би, 39, район остановки "Военкомат" | График: 09:00 - 18:00</p>
+        </div>
+    </footer>
+
+    <script>
+        let cartList = JSON.parse(localStorage.getItem('asai_cart')) || [];
+        let favList = JSON.parse(localStorage.getItem('asai_favs')) || [];
+        let currentCategory = 'all';
+        let activeProductData = null;
+
+        const favBadge = document.querySelectorAll('.header-actions .icon-badge')[0];
+        const cartBadge = document.querySelectorAll('.header-actions .icon-badge')[1];
+
+        const modalFav = document.getElementById('modal-favorites');
+        const modalCart = document.getElementById('modal-cart');
+        const modalDetails = document.getElementById('product-detail-modal');
+
+        document.getElementById('header-fav-btn').addEventListener('click', () => { renderFavs(); modalFav.classList.add('js-active'); });
+        document.getElementById('header-cart-btn').addEventListener('click', () => { renderCart(); modalCart.classList.add('js-active'); });
+
+        document.getElementById('close-fav').addEventListener('click', () => modalFav.classList.remove('js-active'));
+        document.getElementById('close-cart').addEventListener('click', () => modalCart.classList.remove('js-active'));
+        document.getElementById('close-details-modal').addEventListener('click', () => modalDetails.classList.remove('js-active'));
+
+        window.addEventListener('click', (e) => {
+            if(e.target === modalFav) modalFav.classList.remove('js-active');
+            if(e.target === modalCart) modalCart.classList.remove('js-active');
+            if(e.target === modalDetails) modalDetails.classList.remove('js-active');
+        });
+
+        function updateStorageAndBadges() {
+            localStorage.setItem('asai_cart', JSON.stringify(cartList));
+            localStorage.setItem('asai_favs', JSON.stringify(favList));
+            const totalItemsInCart = cartList.reduce((sum, item) => sum + item.count, 0);
+            cartBadge.innerText = totalItemsInCart;
+            favBadge.innerText = favList.length;
+            syncCartIconStates();
+        }
+
+        function syncCartIconStates() {
+            document.querySelectorAll('.btn-add-cart-fast').forEach(button => {
+                const card = button.closest('.card');
+                const id = card.getAttribute('data-id');
+                const isAdded = cartList.some(item => item.id === id);
+                
+                if (isAdded) {
+                    button.classList.add('active');
+                    button.innerHTML = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+                    button.title = "Убрать из корзины";
+                } else {
+                    button.classList.remove('active');
+                    button.innerHTML = `<svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>`;
+                    button.title = "Добавить в корзину";
+                }
+            });
+        }
+
+        function syncHeartButtons() {
+            document.querySelectorAll('.btn-fav-card').forEach(btn => {
+                const card = btn.closest('.card');
+                const id = card.getAttribute('data-id');
+                if (favList.some(item => item.id === id)) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        // Слайдер
+        const track = document.getElementById('hero-slider-track');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideIndex = 0;
+        let slideInterval = setInterval(nextSlide, 5000);
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${slideIndex * 25}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[slideIndex].classList.add('active');
+        }
+        function nextSlide() { slideIndex = (slideIndex + 1) % slides.length; updateSlider(); }
+        function prevSlide() { slideIndex = (slideIndex - 1 + slides.length) % slides.length; updateSlider(); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); }
+
+        document.getElementById('slide-next-btn').addEventListener('click', () => { nextSlide(); resetTimer(); });
+        document.getElementById('slide-prev-btn').addEventListener('click', () => { prevSlide(); resetTimer(); });
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => { slideIndex = parseInt(dot.getAttribute('data-index')); updateSlider(); resetTimer(); });
+        });
+
+        // Поиск и фильтры
+        function filterProducts() {
+            const query = document.getElementById('catalog-search-input').value.toLowerCase().trim();
+            const products = document.querySelectorAll('#catalog-grid .product-wrapper');
+            products.forEach(product => {
+                const card = product.querySelector('.card');
+                const title = product.querySelector('h3').innerText.toLowerCase();
+                const category = product.getAttribute('data-category');
+                const hasPromoBadge = card.querySelector('.badge-promo') !== null;
+                const matchesSearch = title.includes(query);
+                let matchesCategory = (currentCategory === 'all') || (currentCategory === 'promo' && hasPromoBadge) || (category === currentCategory);
+                product.style.display = (matchesSearch && matchesCategory) ? 'block' : 'none';
+            });
+        }
+        document.getElementById('catalog-search-input').addEventListener('input', filterProducts);
+        document.querySelectorAll('.category-menu button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.category-menu button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active'); currentCategory = button.getAttribute('data-filter'); filterProducts();
+            });
+        });
+
+        function getProductCardData(cardElement) {
+            return {
+                id: cardElement.getAttribute('data-id'),
+                name: cardElement.getAttribute('data-name'),
+                price: parseInt(cardElement.getAttribute('data-price')),
+                img: cardElement.getAttribute('data-img'),
+                desc: cardElement.getAttribute('data-desc'),
+                suitable: cardElement.getAttribute('data-suitable'),
+                category: cardElement.closest('.product-wrapper').getAttribute('data-category')
+            };
+        }
+
+        // Модалка деталей
+        document.body.addEventListener('click', (e) => {
+            if(e.target.classList.contains('open-details-btn')) {
+                const card = e.target.closest('.card');
+                activeProductData = getProductCardData(card);
+
+                document.getElementById('m-p-title').innerText = activeProductData.name;
+                document.getElementById('m-p-price').innerText = activeProductData.price.toLocaleString('ru-RU') + ' ₸';
+                document.getElementById('m-p-img').style.backgroundImage = `url('${activeProductData.img}')`;
+                document.getElementById('m-p-desc').innerText = activeProductData.desc;
+                document.getElementById('m-p-suitable').innerText = activeProductData.suitable;
+
+                const sizeContainer = document.getElementById('m-p-size-container');
+                const sizeTitle = document.getElementById('m-p-size-title');
+                sizeContainer.innerHTML = '';
+
+                if (activeProductData.category === 'costume') {
+                    sizeTitle.innerText = "Выберите размер одежды (46 - 60):";
+                    for (let s = 46; s <= 60; s += 2) createSizeRadio(s, sizeContainer);
+                } else if (activeProductData.category === 'shoes') {
+                    sizeTitle.innerText = "Выберите размер обуви (39 - 46):";
+                    for (let s = 39; s <= 46; s++) createSizeRadio(s, sizeContainer);
+                } else {
+                    sizeTitle.innerText = "Размер:";
+                    sizeContainer.innerHTML = '<span style="font-size:13px; color:var(--text-muted);">Универсальный размер / Один стандарт</span>';
+                }
+
+                const waTextRetail = `Здравствуйте! Хочу купить в розницу товар:\n${activeProductData.name}\nЦена: ${activeProductData.price.toLocaleString('ru-RU')} ₸.\nПодскажите по наличию.`;
+                const waTextInvoice = `Здравствуйте! Нам нужен счет на оплату для ТОО/ИП.\nТовар: ${activeProductData.name}\nЦена: ${activeProductData.price.toLocaleString('ru-RU')} ₸.`;
+                const waTextWholesale = `Здравствуйте! Интересует оптовый закуп (от 10/20/50 шт) товара:\n${activeProductData.name}.\nУточните условия и скидки.`;
+                
+                document.getElementById('m-p-buy-retail-btn').onclick = () => { window.open(`https://wa.me/77052999971?text=${encodeURIComponent(waTextRetail)}`, '_blank'); };
+                document.getElementById('m-p-get-invoice-btn').onclick = () => { window.open(`https://wa.me/77052999971?text=${encodeURIComponent(waTextInvoice)}`, '_blank'); };
+                document.getElementById('m-p-buy-wholesale-btn').onclick = () => { window.open(`https://wa.me/77072633683?text=${encodeURIComponent(waTextWholesale)}`, '_blank'); };
+
+                modalDetails.classList.add('js-active');
+            }
+        });
+
+        function createSizeRadio(sizeValue, parentContainer) {
+            const radio = document.createElement('input');
+            radio.type = 'radio'; radio.name = 'product_size_select'; radio.id = `sz-${sizeValue}`;
+            radio.className = 'size-btn-radio'; radio.value = sizeValue;
+            const label = document.createElement('label');
+            label.htmlFor = `sz-${sizeValue}`; label.className = 'size-label'; label.innerText = sizeValue;
+            parentContainer.appendChild(radio); parentContainer.appendChild(label);
+        }
+
+        // Добавление в корзину из детальной модалки
+        document.getElementById('m-p-add-cart-btn').addEventListener('click', () => {
+            if (!activeProductData) return;
+            let selectedSize = "Универсальный";
+            const checkedSizeRadio = document.querySelector('input[name="product_size_select"]:checked');
+            
+            if ((activeProductData.category === 'costume' || activeProductData.category === 'shoes') && !checkedSizeRadio) {
+                alert('Пожалуйста, выберите подходящий размер перед добавлением в корзину!'); return;
+            }
+            if (checkedSizeRadio) selectedSize = checkedSizeRadio.value;
+
+            const cartItemId = `${activeProductData.id}_${selectedSize}`;
+            const existingProduct = cartList.find(item => item.cartId === cartItemId);
+
+            if (!existingProduct) {
+                cartList.push({
+                    cartId: cartItemId, id: activeProductData.id, name: activeProductData.name,
+                    price: activeProductData.price, img: activeProductData.img, size: selectedSize, count: 1
+                });
+            } else {
+                existingProduct.count += 1;
+            }
+            updateStorageAndBadges();
+            
+            const btn = document.getElementById('m-p-add-cart-btn');
+            btn.innerText = 'Добавлено ✓'; btn.style.backgroundColor = '#059669';
+            setTimeout(() => { btn.innerText = '🛒 В корзину сайта'; btn.style.backgroundColor = '#475569'; modalDetails.classList.remove('js-active'); }, 600);
+        });
+
+        // Умная кнопка-переключатель 🛒 / ✓ на витрине
+        document.body.addEventListener('click', (e) => {
+            const fastCartBtn = e.target.closest('.btn-add-cart-fast');
+            if(fastCartBtn) {
+                e.stopPropagation();
+                const card = fastCartBtn.closest('.card');
+                const data = getProductCardData(card);
+                const defaultSize = data.category === 'costume' ? '50' : (data.category === 'shoes' ? '42' : 'Универсальный');
+                const isAlreadyInCart = cartList.some(item => item.id === data.id);
+
+                if (isAlreadyInCart) {
+                    cartList = cartList.filter(item => item.id !== data.id);
+                } else {
+                    const cartItemId = `${data.id}_${defaultSize}`;
+                    cartList.push({
+                        cartId: cartItemId, id: data.id, name: data.name, price: data.price, img: data.img, size: defaultSize, count: 1
+                    });
+                }
+                updateStorageAndBadges();
+            }
+        });
+
+        // Избранное
+        document.body.addEventListener('click', (e) => {
+            const heartBtn = e.target.closest('.btn-fav-card');
+            if(heartBtn) {
+                e.stopPropagation();
+                const data = getProductCardData(heartBtn.closest('.card'));
+                if (heartBtn.classList.contains('active')) {
+                    heartBtn.classList.remove('active'); favList = favList.filter(item => item.id !== data.id);
+                } else {
+                    heartBtn.classList.add('active'); favList.push(data);
+                }
+                updateStorageAndBadges();
+            }
+        });
+
+        function renderFavs() {
+            const container = document.getElementById('fav-items-container');
+            if(favList.length === 0) { container.innerHTML = `<div class="empty-notice">В избранном пока нет товаров.</div>`; return; }
+            container.innerHTML = '';
+            favList.forEach((item, index) => {
+                const row = document.createElement('div'); row.className = 'panel-item';
+                row.innerHTML = `<div class="panel-item-img" style="background-image: url('${item.img}')"></div><div class="panel-item-info"><div class="panel-item-title">${item.name}</div><div class="panel-item-price">${item.price.toLocaleString('ru-RU')} ₸</div></div><button class="btn-remove-item" onclick="removeFav(${index}, '${item.id}')">&times;</button>`;
+                container.appendChild(row);
+            });
+        }
+        window.removeFav = function(index, id) {
+            favList.splice(index, 1); updateStorageAndBadges();
+            const cardHeart = document.querySelector(`.card[data-id="${id}"] .btn-fav-card`);
+            if(cardHeart) cardHeart.classList.remove('active');
+            renderFavs();
+        };
+
+        // Рендер Корзины
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalText = document.getElementById('cart-total-price');
+            const waActions = document.getElementById('cart-wa-actions');
+            const btnM1 = document.getElementById('wa-order-m1');
+            const btnM2 = document.getElementById('wa-order-m2');
+
+            if(cartList.length === 0) { container.innerHTML = `<div class="empty-notice">Ваша корзина пуста.</div>`; totalText.innerText = 'Итого: 0 ₸'; waActions.style.display = 'none'; return; }
+            container.innerHTML = '';
+            let totalSum = 0;
+            let waText = 'Здравствуйте! Хочу сделать заказ с сайта ASAI:\n\n';
+
+            cartList.forEach((item, index) => {
+                const itemTotalCost = item.price * item.count;
+                totalSum += itemTotalCost; 
+                waText += `• ${item.name} (Размер: ${item.size}) — ${item.count} шт. х ${item.price.toLocaleString('ru-RU')} ₸ = ${itemTotalCost.toLocaleString('ru-RU')} ₸\n`;
+                
+                const row = document.createElement('div'); row.className = 'panel-item';
+                row.innerHTML = `
+                    <div class="panel-item-img" style="background-image: url('${item.img}')"></div>
+                    <div class="panel-item-info">
+                        <div class="panel-item-title">${item.name}</div>
+                        <div class="panel-item-size">Размер: ${item.size}</div>
+                        <div class="panel-item-price">${item.price.toLocaleString('ru-RU')} ₸</div>
+                    </div>
+                    <div class="counter-block">
+                        <button class="btn-counter" onclick="changeCount(${index}, -1)">-</button>
+                        <span class="counter-val">${item.count}</span>
+                        <button class="btn-counter" onclick="changeCount(${index}, 1)">+</button>
+                    </div>
+                    <button class="btn-remove-item" onclick="removeCartItem(${index})">&times;</button>
+                `;
+                container.appendChild(row);
+            });
+
+            totalText.innerText = `Итого: ${totalSum.toLocaleString('ru-RU')} ₸`;
+            waText += `\n*Итого к оплате:* ${totalSum.toLocaleString('ru-RU')} ₸\n\n_Способ оплаты: Наличные/Kaspi/Безналичный расчет ТОО_`;
+            btnM1.href = `https://wa.me/77052999971?text=${encodeURIComponent(waText)}`;
+            btnM2.href = `https://wa.me/77072633683?text=${encodeURIComponent(waText)}`;
+            waActions.style.display = 'grid';
+        }
+
+        window.changeCount = function(index, delta) {
+            cartList[index].count += delta;
+            if (cartList[index].count <= 0) cartList.splice(index, 1);
+            updateStorageAndBadges(); renderCart();
+        };
+        window.removeCartItem = function(index) { cartList.splice(index, 1); updateStorageAndBadges(); renderCart(); };
+
+        updateStorageAndBadges();
+        syncHeartButtons();
+    </script>
+</body></html>
